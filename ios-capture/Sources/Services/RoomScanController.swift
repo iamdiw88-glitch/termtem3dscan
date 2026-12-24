@@ -14,6 +14,16 @@ final class RoomScanController: NSObject, ObservableObject, RoomCaptureViewDeleg
     private var captureView: RoomCaptureView?
     private var finalResult: CapturedRoom?
 
+    override init() {
+        super.init()
+    }
+
+    required init?(coder: NSCoder) {
+        fatalError("init(coder:) has not been implemented")
+    }
+
+    nonisolated func encode(with coder: NSCoder) {}
+
     static var isLiDARSupported: Bool {
         RoomCaptureSession.isSupported
     }
@@ -52,7 +62,7 @@ final class RoomScanController: NSObject, ObservableObject, RoomCaptureViewDeleg
         let tempURL = FileManager.default.temporaryDirectory
             .appendingPathComponent("scan-\(UUID().uuidString).usdz")
         if FileManager.default.fileExists(atPath: tempURL.path) {
-            try FileManager.default.removeItem(at: tempURL)
+            try FileManager.removeItem(at: tempURL)
         }
         try result.export(to: tempURL, exportOptions: .parametric)
         return tempURL
