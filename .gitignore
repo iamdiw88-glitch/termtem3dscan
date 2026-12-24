@@ -1,0 +1,42 @@
+# Apple Signing & Secrets (NEVER commit)
+*.p12
+*.p8
+*.cer
+*.mobileprovision
+.env
+.env.*
+
+# Xcode / Swift / iOS Build Artifacts
+*.ipa
+*.xcarchive
+DerivedData/
+build/
+.swiftpm/
+*.xcodeproj/xcuserdata/
+
+# Python / Cloud Pipeline
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+
+# Node / Web Viewer
+node_modules/
+dist/
+.vite/
+
+# Raw 3D Scans & Temporary Data
+uploads/
+outputs/
+temp_scans/
+*.usdz
+*.ply
+*.obj
+*.dae
+*.glb
+*.sog
+
+# OS / Editor
+.DS_Store
+Thumbs.db
